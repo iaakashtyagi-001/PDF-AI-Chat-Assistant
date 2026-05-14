@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI PDF Chat & Summarizer</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <!-- PDF.js CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script>
+        // Setup PDF.js worker
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    </script>
+</head>
+<body>
+    <!-- Animated Gradient Background -->
+    <div class="background-animation"></div>
+    
+    <div class="app-container">
+        <!-- Sidebar for Upload & Summary -->
+        <aside class="sidebar glass-panel">
+            <div class="sidebar-header">
+                <h2><i class="fa-solid fa-file-pdf"></i> PDF AI</h2>
+                <button id="theme-toggle" class="icon-btn" title="Toggle Dark Mode">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+            </div>
+            
+            <!-- Upload Section -->
+            <div class="upload-section" id="drop-zone">
+                <input type="file" id="file-input" accept="application/pdf" hidden>
+                <div class="upload-content" id="upload-content">
+                    <i class="fa-solid fa-cloud-arrow-up upload-icon"></i>
+                    <p>Drag & Drop PDF here or <span>Click to Upload</span></p>
+                </div>
+                <!-- File Info Display (Hidden by default) -->
+                <div class="file-info hidden" id="file-info">
+                    <i class="fa-solid fa-file-lines file-icon"></i>
+                    <span id="file-name">filename.pdf</span>
+                    <button id="remove-file" class="icon-btn" title="Remove PDF"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+            </div>
+
+            <!-- Summary Section -->
+            <div class="summary-section">
+                <h3><i class="fa-solid fa-list-check"></i> Summary</h3>
+                <div id="summary-content" class="summary-content">
+                    <p class="placeholder-text">Upload a PDF to generate a summary.</p>
+                </div>
+                <!-- Loading State for Summary -->
+                <div id="summary-loading" class="loading-spinner hidden">
+                    <div class="spinner"></div>
+                    <p>Generating summary...</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Chat Interface -->
+        <main class="chat-area glass-panel">
+            <div class="chat-header">
+                <h3><i class="fa-solid fa-comments"></i> Chat with PDF</h3>
+                <button id="clear-chat" class="icon-btn" title="Clear Chat">
+                    <i class="fa-solid fa-trash-can"></i>
+                </button>
+            </div>
+            
+            <!-- Chat Messages Container -->
+            <div class="chat-messages" id="chat-messages">
+                <div class="message ai-message welcome-message">
+                    <div class="message-content">
+                        <p>Hello! 👋 upload a PDF file on the left, and then you can ask me any questions about its content.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Input Area -->
+            <div class="chat-input-container">
+                <div class="input-wrapper">
+                    <textarea id="chat-input" placeholder="Upload a PDF to start asking questions" rows="1" disabled></textarea>
+                    <button id="send-btn" class="send-btn" disabled title="Send Message">
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>

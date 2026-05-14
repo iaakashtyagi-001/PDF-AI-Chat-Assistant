@@ -1,6 +1,6 @@
 
 // API Key 
-const API_KEY = "AIzaSyCLR6fFCGbDN9KlttiNzpm9axvs-aCUXKs";
+const API_KEY = "AIzaSyCWcIY3c8nmfKtywER7a6CpLXOditu6Zbc";
 // Gemini Flash Endpoint
 const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${API_KEY}`;
 
